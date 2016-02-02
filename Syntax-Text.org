@@ -1,0 +1,16 @@
+* Ich bin eine Überschrift
+** Ich bin eine Überschrift eine Ebene drunter
+  - ich bin ein Listenelement
+  + ich bin ein weiteres Listenelement
+  1. ich bin ein nummeriertes Listenelement
+  1. ich bin das zweite nummerierte Listenelement
+
+* Formatierungen
+Man kann *dicken Text*, /kursiven Text/, +durchgestrichenen Text+ und ~inline Code~ verwenden.
+Ein benannter Link sieht z.B. so aus: [[http://yavdr.org][Link-Beschreibung]] alternativ einfach eine URL einfügen, wenn sie direkt sichtbar sein soll.
+
+* Tabellen
+#+INDEX: Tabellen
+| Kopf Spalte 1 | Kopf Spalte 2 | Kopf Spalte 3 |
+|---------------+---------------+---------------|
+| foo           | bar           | baz           |
