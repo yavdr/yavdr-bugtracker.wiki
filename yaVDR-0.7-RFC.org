@@ -125,7 +125,7 @@ Erlaubt die Konfiguration des Systems über ein Webinterface.
 *** Gewünschte Funktionen:
 - Konfiguration für Lircd und Sundtek-Fernbedienungen
 - VDR-Konfiguration
-- Bildschirm(e)
+- Bildschirm(e) konfigurieren: Auflösung, Anordnung, Wiederholfrequenz
 - Audioausgabe
 - Logdateien
 - Dashboard mit Systemstatus, Temperaturen, Festplattenbelegung usw.
