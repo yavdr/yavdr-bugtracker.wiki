@@ -4,63 +4,7 @@
 * Paketstruktur für yaVDR 0.7
 Um einen möglichst modularen Aufbau für yaVDR 0.7 zu erreichen, werden die folgenden Kernpakete definiert:
 ** [[yaVDR-0.7-core][yavdr-core]]
-Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen
-*** Abhängigkeiten:
-**** linux-firmware
-**** linux-firmware-nonfree
-**** linux-firmware-yavdr
-**** vdr
-***** TODO udev-Regel für DVB-Geräte, um das Warten auf Geräte zu vereinfachen:
-#+BEGIN_SRC udev
-SUBSYSTEM=="dvb", TAG+="systemd"
-#+END_SRC
-Damit kann mit so einem Snippet auf DVB-Karten gewartet werden:
-*/etc/systemd/system/vdr.service.d/wait-for-dvb.conf*
-#+BEGIN_SRC conf
-[Unit]
-Wants=dev-dvb-adapter0-frontend0.device
-Wants=dev-dvb-adapter0-demux0.device
-Wants=dev-dvb-adapter0-dvr0.device
-Wants=dev-dvb-adapter0-net0.device
-After=dev-dvb-adapter0-frontend0.device
-After=dev-dvb-adapter0-demux0.device
-After=dev-dvb-adapter0-dvr0.device
-After=dev-dvb-adapter0-net0.device
-#+END_SRC
-
-Alternativ auch eine eigene Unit wait-for-dvb@.service, die vor dem VDR gestartet werden muss und die man jeweils von Hand für eine bestimmte Adapter-Nummer aktiviert:
-
-#+BEGIN_SRC conf
-[Unit]
-Wants=dev-dvb-adapter%i-frontend0.device
-Wants=dev-dvb-adapter%i-demux0.device
-Wants=dev-dvb-adapter%i-dvr0.device
-Wants=dev-dvb-adapter%i-net0.device
-After=dev-dvb-adapter%i-frontend0.device
-After=dev-dvb-adapter%i-demux0.device
-After=dev-dvb-adapter%i-dvr0.device
-After=dev-dvb-adapter%i-net0.device
-Before=vdr
-WantedBy=vdr
-
-[Install]
-WantedBy=multi-user.target
-#+END_SRC
-
-Und die kann man dann z.B. mit systemctl enable wait-for-dvb@0.service aktivieren.
-***** TODO Fixes aus Debian-Paketen übernehmen, PR an Lars
-**** vdrctl
-erleichtert die Konfiguration der Startoptionen für den VDR
-
-**** vdr-addon-lifeguard(ng)
-***** TODO ggf. durch lifeguard-ng ersetzen, das nicht mehr als Hook, sondern als Systemdienst läuft und Shutdown-Inhibitoren setzt, wenn der Rechner nicht heruntergefahren werden darf.
-***** TODO DBus-Interface, um aktuellen Status abzufragen und Inhibitoren zu setzen.
-**** vdr-addon-acpiwakeup(ng)
-***** TODO durch acpi-wakeupng ersetzen, das als Dienst läuft und auch von anderen Clients wie z.B. KODI Aufwachzeiten übernehmen kann
-****** SOMEDAY nvram-wakeup unterstützen
-**** vim
-Damit wenigstens ein vernünftiger Texteditor dabei ist ;)
-** yavdr-remote
+** [[yaVDR-0.7-remote][yavdr-remote]]
 Paket mit allen Konfigurationsdateien und Skripten für Fernbedienungen mit folgenden
 *** Abhängigkeiten
 **** ir-keytable
