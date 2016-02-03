@@ -4,3 +4,4 @@ Erlaubt es pulseaudio zu nutzen
 - pulseaudio
 - pulseaudio-utils
 - pavucontrol
+- vdr-plugin-pulsecontrol
