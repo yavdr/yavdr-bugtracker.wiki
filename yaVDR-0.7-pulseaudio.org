@@ -1,0 +1,6 @@
+Erlaubt es pulseaudio zu nutzen
+
+*** Abhängigkeiten
+- pulseaudio
+- pulseaudio-utils
+- pavucontrol
