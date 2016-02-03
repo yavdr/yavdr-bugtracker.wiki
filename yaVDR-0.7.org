@@ -16,13 +16,9 @@ Bringt alles mit, um einen X-Server mit openbox als Window Manager zu starten un
 ** [[yaVDR-0.7-pulseaudio][yavdr-pulseaudio]]
 Erlaubt es pulseaudio zu nutzen
 
-** yavdr-network
+** [[yaVDR-0.7-network][yavdr-network]]
 Netzwerkfunktionalität für yaVDR
-*** Abhängigkeiten
-**** vdr-addon-avahi-mounter
-**** yavdr-hostwakeup
-**** vdr-plugin-avahi4vdr
-**** vdr-plugin-restfulapi
+
 ** yavdr-webfrontend
 Erlaubt die Konfiguration des Systems über ein Webinterface.
 *** Gewünschte Funktionen:
