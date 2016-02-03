@@ -12,25 +12,10 @@ Paket mit allen Konfigurationsdateien und Skripten für Fernbedienungen mit folg
 
 ** [[yaVDR-0.7-xorg][yavdr-xorg]]
 Bringt alles mit, um einen X-Server mit openbox als Window Manager zu starten und das VDR-Frontend (Voreinstellung: softhddevice) anzuzeigen.
-*** Abhängigkeiten
-- feh
-- openbox
-- gnome-icon-theme
-- i965-va-driver
-- vdr-frontend
-- x11-utils
-- x11-xserver-utils
-- xfonts-base
-- xterm
-- xserver-xorg
-- xserver-xorg-video-vesa
-- xserver-xorg-video-intel
-** yavdr-pulseaudio
+
+** [[yaVDR-0.7-pulseaudio][yavdr-pulseaudio]]
 Erlaubt es pulseaudio zu nutzen
-*** Abhängigkeiten
-- pulseaudio
-- pulseaudio-utils
-- pavucontrol
+
 ** yavdr-network
 Netzwerkfunktionalität für yaVDR
 *** Abhängigkeiten
