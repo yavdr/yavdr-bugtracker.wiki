@@ -1,4 +1,4 @@
-Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen
+Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen.
 
 *** Abhängigkeiten:
 
