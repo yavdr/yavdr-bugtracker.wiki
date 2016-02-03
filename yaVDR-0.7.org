@@ -10,7 +10,7 @@ Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen.
 ** [[yaVDR-0.7-remote][yavdr-remote]]
 Paket mit allen Konfigurationsdateien und Skripten für Fernbedienungen mit folgenden
 
-** yavdr-xorg
+** [[yaVDR-0.7-xorg][yavdr-xorg]]
 Bringt alles mit, um einen X-Server mit openbox als Window Manager zu starten und das VDR-Frontend (Voreinstellung: softhddevice) anzuzeigen.
 *** Abhängigkeiten
 - feh
