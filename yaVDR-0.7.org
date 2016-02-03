@@ -19,17 +19,8 @@ Erlaubt es pulseaudio zu nutzen
 ** [[yaVDR-0.7-network][yavdr-network]]
 Netzwerkfunktionalität für yaVDR
 
-** yavdr-webfrontend
+** [[yaVDR-0.7-webfrontend][yavdr-webfrontend]]
 Erlaubt die Konfiguration des Systems über ein Webinterface.
-*** Gewünschte Funktionen:
-- Konfiguration für Lircd und Sundtek-Fernbedienungen
-- VDR-Konfiguration
-- Bildschirm(e) konfigurieren: Auflösung, Anordnung, Wiederholfrequenz
-- Audioausgabe
-- Logdateien
-- Dashboard mit Systemstatus, Temperaturen, Festplattenbelegung usw.
-- Kanallisteneditor mit Channelpedia-Anbindung
-- System herunterfahren, neu starten, ggf. schlanke Fernbedienung für Mobil-Geräte
 
 ** Metapakete für verschiedene Systemkonfigurationen:
 Für die möglichen Installationsvarianten könnte man dann z.B. diese Metapakete zusammenstellen, für die es jeweils einen eigenen preseed geben sollte:
