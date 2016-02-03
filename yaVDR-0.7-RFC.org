@@ -3,7 +3,7 @@
 
 * Paketstruktur für yaVDR 0.7
 Um einen möglichst modularen Aufbau für yaVDR 0.7 zu erreichen, werden die folgenden Kernpakete definiert:
-** yavdr-core
+** [[yaVDR-0.7-core][yavdr-core]]
 Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen
 *** Abhängigkeiten:
 **** linux-firmware
