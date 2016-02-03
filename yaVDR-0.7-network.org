@@ -1,0 +1,7 @@
+Netzwerkfunktionalität für yaVDR
+
+*** Abhängigkeiten
+**** vdr-addon-avahi-mounter
+**** yavdr-hostwakeup
+**** vdr-plugin-avahi4vdr
+**** vdr-plugin-restfulapi
