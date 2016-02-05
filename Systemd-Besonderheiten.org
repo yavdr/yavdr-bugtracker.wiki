@@ -1,0 +1,15 @@
+* Units mit einander (Neu)starten
+Angenommen Unit_B.service hängt fest von Unit_A.service ab und soll mit ihr neu gestartet werden (z.B. irexec mit eventlircd)
+#+BEGIN_SRC conf
+# UNIT B
+[Unit]
+BindsTo=unit_A.service
+After=unit_A.service
+#+END_SRC
+Wenn Unit A ein Service aus einem bereits existierenden (System-)Paket ist, kann ein Snippet unter /lib/systemd/system/unit_A.service.d/unitB.conf angelegt werden, um die Abhängigkeit zu ergänzen:
+#+BEGIN_SRC conf
+# UNIT A
+[Unit]
+Before=unit_B.service
+Wants=unit_B.service
+#+END_SRC
