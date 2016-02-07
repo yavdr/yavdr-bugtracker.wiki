@@ -13,3 +13,34 @@ Wenn Unit A ein Service aus einem bereits existierenden (System-)Paket ist, kann
 Before=unit_B.service
 Wants=unit_B.service
 #+END_SRC
+
+* Dienst abhängig von udev starten:
+** Variante 1: Das Gerät bekommt eine udev-Regel, die die passenden Attribute setzt:
+#+BEGIN_SRC
+ACTION=="add", ..., TAG+="systemd", ENV{SYSTEMD_WANTS}="myservice.service"
+#+END_SRC
+
+** Variante 2:
+Service reagiert auf ein bestimmtes Gerät, das den TAG "systemd" hat:
+#+BEGIN_SRC
+SUBSYSTEM=="dvb", TAG+="systemd"
+#+END_SRC
+Der Service bzw. ein Drop-In dafür bekommt dann das Gerät als Abhängigkeit (mit *systemd-escape* kann man sich den Pfad anzeigen lassen), z.B. für eine myservice@.service, die jeweils auf ein bestimmtes Gerät warten soll, das ihr pro Instanz übergeben wird:
+#+BEGIN_SRC
+[Unit]
+Wants=dev-dvb-adapter%i-frontend0.device
+Wants=dev-dvb-adapter%i-demux0.device
+Wants=dev-dvb-adapter%i-dvr0.device
+Wants=dev-dvb-adapter%i-net0.device
+
+After=dev-dvb-adapter%i-frontend0.device
+After=dev-dvb-adapter%i-demux0.device
+After=dev-dvb-adapter%i-dvr0.device
+After=dev-dvb-adapter%i-net0.device
+
+[Service]
+...
+
+[Install]
+...
+#+END_SRC
