@@ -15,7 +15,8 @@ Wants=unit_B.service
 #+END_SRC
 
 * Dienst abhängig von udev starten:
-** Variante 1: Das Gerät bekommt eine udev-Regel, die die passenden Attribute setzt:
+** Variante 1
+Das Gerät bekommt eine udev-Regel, die die passenden Attribute setzt:
 #+BEGIN_SRC
 ACTION=="add", ..., TAG+="systemd", ENV{SYSTEMD_WANTS}="myservice.service"
 #+END_SRC
