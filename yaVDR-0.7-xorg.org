@@ -1,15 +1,22 @@
 Bringt alles mit, um einen X-Server mit openbox als Window Manager zu starten und das VDR-Frontend (Voreinstellung: softhddevice) anzuzeigen.
 
-*** Abhängigkeiten
+* Abhängigkeiten
 - feh
 - openbox
 - gnome-icon-theme
 - i965-va-driver
-- vdr-frontend
 - x11-utils
 - x11-xserver-utils
 - xfonts-base
+- xlogin
 - xterm
 - xserver-xorg
 - xserver-xorg-video-vesa
 - xserver-xorg-video-intel
+- yavdr-frontend
+
+* Systemd User Session
+Eine Systemd User Session inkl. laufendem X-Server lässt sich mit dem Paket *xlogin* umsetzen.
+
+* yavdr-frontend
+yavdr-frontend steuert die Ausgabeplugins und Units innerhalb der Systemd-User Session. Im Gegensatz zum früheren Frontend-Skript muss nicht mehr zwingend alles als Python-Skript implementiert werden, sondern kann auch als System-Unit oder .desktop-Datei umgesetzt werden, die dann über einen Wrapper eingebunden werden.
