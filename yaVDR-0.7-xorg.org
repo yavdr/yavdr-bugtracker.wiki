@@ -16,7 +16,22 @@ Bringt alles mit, um einen X-Server mit openbox als Window Manager zu starten un
 - yavdr-frontend
 
 * Systemd User Session
-Eine Systemd User Session inkl. laufendem X-Server lässt sich mit dem Paket *xlogin* umsetzen.
+Eine Systemd User Session inkl. laufendem X-Server lässt sich mit dem Paket *xlogin* umsetzen. Der Start des Windowmanager erfolgt über die *~/.xinitrc*, die z.B. so aussehen kann, um openbox zu starten:
+#+BEGIN_SRC shell
+#!/bin/bash
+exec openbox-session
+#+END_SRC
+
+Um die Umgebungsvariablen der Systemd User Session für Units verfügbar zu machen, kann dieser Befehl im Autostart von openbox (*~/.config/openbox/autostart*) genutzt werden:
+
+#+BEGIN_SRC shell
+systemctl --user import-env
+#+END_SRC
+
+*xlogin* kann dann so für den Nutzer /vdr/ aktiviert werden:
+#+BEGIN_SRC shell
+systemctl enable xlogin@vdr.service
+#+END_SRC
 
 * yavdr-frontend
 yavdr-frontend steuert die Ausgabeplugins und Units innerhalb der Systemd-User Session. Im Gegensatz zum früheren Frontend-Skript muss nicht mehr zwingend alles als Python-Skript implementiert werden, sondern kann auch als System-Unit oder .desktop-Datei umgesetzt werden, die dann über einen Wrapper eingebunden werden.
