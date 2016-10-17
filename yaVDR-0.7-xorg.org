@@ -25,7 +25,7 @@ exec openbox-session
 Um die Umgebungsvariablen der Systemd User Session für Units verfügbar zu machen, kann dieser Befehl im Autostart von openbox (*~/.config/openbox/autostart*) genutzt werden:
 
 #+BEGIN_SRC shell
-systemctl --user import-env
+systemctl --user import-environment
 #+END_SRC
 
 *xlogin* kann dann so für den Nutzer /vdr/ aktiviert werden:
