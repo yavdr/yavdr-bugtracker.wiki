@@ -15,6 +15,8 @@ w_scan -cDE -ft -Y -N > channels.conf
 
 ** Software
  - Ubuntu Server 16.04 Minimalinstallation mit nachinstalliertem Openbox-Desktop
+ - Kernel 4.8 (Paket *hwe-16.04-edge*)
+ - Firmware für WintTV soloHD: [[http://palosaari.fi/linux/v4l-dvb/firmware/Si2168/Si2168-B40/4.0.25/][dvb-demod-si2168-b40-01.fw]]
  - vdr 2.2.0 mit HEVC-Patch ([[https://launchpad.net/~yavdr/+archive/ubuntu/unstable-vdr]])
  - vnsiserver 1.5.2
  - softhddevice mit HVEC-Patch (https://github.com/rofafor/vdr-plugin-softhddevice/tree/vpp_support_hevc) und ffmpeg 3.2
