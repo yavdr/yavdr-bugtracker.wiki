@@ -1,8 +1,8 @@
 * w_scan
-Benötigt wird die gepatchte Variante (z.B. aus [[https://launchpad.net/~seahawk1986-hotmail/+archive/ubuntu/dvbt2]])
+Die aktuellste w_scan Version 20170107 findet auch DVB-T2 sender.
 
 #+BEGIN_SRC sh
-w_scan -cDE -ft -Y -N > channels.conf
+w_scan -cDE -ft > channels.conf
 #+END_SRC
 
 * Testsystem 1
