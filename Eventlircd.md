@@ -12,7 +12,7 @@ Mit evmaps können Tastennamen ersetzt und Tastenkombinationen zu einem einzelne
 # Ändere KEY_ENTER in KEY_OK
 KEY_ENTER = KEY_OK
 # Fasse Tastenkombinationen zu einer Taste zusammen
-ctrl+shift+KEY_F5       = KEY_VIDEO
+ctrl+shift+KEY_F5 = KEY_VIDEO
 ```
 
 # FAQ
