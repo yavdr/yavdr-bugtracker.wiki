@@ -4,8 +4,16 @@ Eventlircd ist ein Dienst, der Tastendrücke (Events) von Kernel Input Devices (
 Bei yaVDR wird eventlircd genutzt, um die Tastendrücke von nativen Kernel Input Devices, Lirc und anderen Diensten, die Tastendrücke von Fernbedienungen weiterreichen, zu bündeln und für den VDR bereitzustellen (der Tastendrücke nur von einem Lirc-kompatiblen Sockel lesen kann).
 
 # Konfiguration
-Eventlircd bindet Kernel Input Devices automatisch ein, wenn sie das Attribut ```E# # # NV{eventlircd_enable}="true"```
+Eventlircd bindet Kernel Input Devices automatisch ein, wenn sie das Attribut ```ENV{eventlircd_enable}="true"```
 besitzen. Zusätzlich kann über das Attribut ```ENV{eventlircd_evmap}=receiver.evmap``` eine evmap gesetzt werden, die die Tastennamen in den für yaVDR vorgesehenen Namespace übersetzt. Die evmaps werden im Ordner */etc/eventlircd.d/* erwartet. Eventlircd startet nicht, wenn eine angegebene evmap nicht vorhanden ist.
+
+Mit evmaps können Tastennamen ersetzt und Tastenkombinationen zu einem einzelnen Tastendruck geändert werden (was für MCE-kompatible HID-Empfänger oft nötig ist):
+```
+# Ändere KEY_ENTER in KEY_OK
+KEY_ENTER = KEY_OK
+# Fasse Tastenkombinationen zu einer Taste zusammen
+ctrl+shift+KEY_F5       = KEY_VIDEO
+```
 
 # FAQ
 ## eventlircd startet nicht, wie kann ich auf Fehlersuche gehen? 
