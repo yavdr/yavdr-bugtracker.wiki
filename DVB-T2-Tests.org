@@ -1,0 +1,32 @@
+* w_scan
+Die aktuellste w_scan Version 20170107 findet auch DVB-T2 sender.
+
+#+BEGIN_SRC sh
+w_scan -cDE -ft > channels.conf
+#+END_SRC
+
+* Testsystem 1
+** Hardware
+ - Celeron G540
+ - Intel DH67BL
+ - 4 GB RAM
+ - NVidia GT210
+ - Happauge WinTV soloHD [[https://www.heise.de/preisvergleich/hauppauge-wintv-solohd-stick-sport-edition-01610-a1449886.html]]
+
+** Software
+ - Ubuntu Server 16.04 Minimalinstallation mit nachinstalliertem Openbox-Desktop
+ - Kernel 4.8 (Paket *hwe-16.04-edge*)
+ - Firmware für WintTV soloHD: [[http://palosaari.fi/linux/v4l-dvb/firmware/Si2168/Si2168-B40/4.0.25/][dvb-demod-si2168-b40-01.fw]]
+ - vdr 2.2.0 mit HEVC-Patch ([[https://launchpad.net/~yavdr/+archive/ubuntu/unstable-vdr]])
+ - vnsiserver 1.5.2
+ - softhddevice mit HVEC-Patch (https://github.com/rofafor/vdr-plugin-softhddevice/tree/vpp_support_hevc) und ffmpeg 3.2
+ - KODI 16.1
+
+** Ergebnisse
+*** KODI 16.1
+Software-Decoding funktioniert mit um die 30-50% CPU Load pro Kern, load average ca. 0.6 (ohne Skalierung) bis 1 (Skalierung auf 720p), flüssige Wiedergabe
+*** softhddevice
+ - Software-Decoding funktioniert mit 65 - 100 % CPU Load auf einem Kern, load average ca. 1
+ - gelegentliche Framedrops bei 60 Hz Wiedergabe oder zusätzlicher CPU-Last
+
+  
