@@ -1,5 +1,5 @@
 * yavdr-addon-pip
-*yavdr-addon-pip* allows to start a second vdr which can be used to display a PIP window wich can freely placed on any available screen.
+*yavdr-addon-pip* allows to start a second vdr which can be used to display a PIP window wich can be placed freely on any available screen.
 
 ** Installation
 ~yavdr-addon-pip~ is available as a normal debian package. It can be installed with the following comman:
@@ -18,5 +18,25 @@ Each script should provide means to handle three actions which are passed as fir
  - pre_start :: collect information and prepare configuration before the pip vdr is started
  - post_start :: collect information and move windows after the pip vdr has been started
  - post_stop :: clean up after the pip vdr has been stopped
+Functions from ~/etc/vdr-pip/scripts/pip-common~ can be used to handle the most common cases.
+
+See ~/etc/vdr-pip/scripts/default~ for an example.
 ** Starting VDR-PIP
+Within the systemd user session a vdr-pip instance can be started with
+#+BEGIN_SRC shell
+systemctl --user start vdr-pip@default.service # primary display, small pip window
+systemctl --user start vdr-pip-2nd-display@fullscreen.service # secondary display, fullscreen window
+#+END_SRC
+The script ~/etc/vdr-pip/scripts/pipswap~ can be used to exchange the currently tuned channel of the main vdr and the pip vdr.
+
+A script toggle_pip can be used within vdr's commands.conf or menuorg to easily toggle the pip vdr:
+#+BEGIN_SRC shell
+#!/bin/bash
+if systemctl --user -q is-active 'vdr-pip@*' 'vdr-pip-2nd-display@*'; then
+    systemctl --user --no-block stop 'vdr-pip@*' 'vdr-pip-2nd-display@*'
+fi
+if [ -n "$1" ]; then
+    systemctl --user --no-block start "$1"
+fi
+#+END_SRC
 ** Customization
