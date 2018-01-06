@@ -32,10 +32,9 @@ The script ~/etc/vdr-pip/scripts/pipswap~ can be used to exchange the currently 
 A script toggle_pip can be used within vdr's commands.conf or menuorg to easily toggle the pip vdr:
 #+BEGIN_SRC shell
 #!/bin/bash
-if systemctl --user -q is-active 'vdr-pip@*' 'vdr-pip-2nd-display@*'; then
+if [ -z "$1" ] || systemctl --user -q is-active 'vdr-pip@*' 'vdr-pip-2nd-display@*'; then
     systemctl --user --no-block stop 'vdr-pip@*' 'vdr-pip-2nd-display@*'
-fi
-if [ -n "$1" ]; then
+elif [ -n "$1" ]; then
     systemctl --user --no-block start "$1"
 fi
 #+END_SRC
