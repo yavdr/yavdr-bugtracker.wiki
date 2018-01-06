@@ -15,8 +15,8 @@ There are two systemd units for the user session which inherit the ~DISPLAY~ var
 To allow for different window positions the name of script which moves the windows to the target positions can be specified by the instance value. The scripts are located in ~/etc/vdr-pip/scripts/~.
 
 Each script should provide means to handle three actions which are passed as first argument to it:
- - pre_start :: collect information and prepare configuration before pip-vdr is started
- - post_start :: collect information and move windows after pip-vdr has been started
- - post_stop :: clean up after pip-vdr has been stopped
+ - pre_start :: collect information and prepare configuration before the pip vdr is started
+ - post_start :: collect information and move windows after the pip vdr has been started
+ - post_stop :: clean up after the pip vdr has been stopped
 ** Starting VDR-PIP
 ** Customization
