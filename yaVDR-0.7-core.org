@@ -11,7 +11,7 @@ Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen.
 **** linux-firmware-yavdr
 
 **** vdr
-Das vdr-Paket enthält eine udev-Regel, die DVB-Geräte mit dem `~systemd~-Tag versieht:
+Das vdr-Paket enthält eine udev-Regel, die DVB-Geräte mit dem ~systemd~-Tag versieht:
 #+BEGIN_SRC udev
 SUBSYSTEM=="dvb", TAG+="systemd"
 #+END_SRC
