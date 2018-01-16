@@ -1,3 +1,5 @@
+Aktuell als Ansible-Rolle umgesetzt: https://github.com/yavdr/yavdr-ansible/tree/master/roles/pulseaudio
+
 Erlaubt es pulseaudio zu nutzen
 
 *** Abhängigkeiten
