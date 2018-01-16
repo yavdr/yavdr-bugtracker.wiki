@@ -1,6 +1,9 @@
-Paket mit allen Konfigurationsdateien und Skripten für Fernbedienungen mit folgenden
+Aktuell als Ansible-Rolle https://github.com/yavdr/yavdr-ansible/tree/bionic/roles/yavdr-remote mit spezieller Konfiguration in
+- https://github.com/yavdr/yavdr-ansible/tree/bionic/roles/autoinstall-yausbir
+- https://github.com/yavdr/yavdr-ansible/tree/bionic/roles/autoinstall-atric-usb
+- https://github.com/yavdr/yavdr-ansible/tree/bionic/roles/autoinstall-hardware-irmp
 
-*** Abhängigkeiten
+Paket mit allen Konfigurationsdateien und Skripten für Fernbedienungen mit folgenden Abhängigkeiten
 
 **** ir-keytable
 für die Konfiguration von rc-core Geräten
@@ -30,8 +33,14 @@ Daemon, der von PS3-Fernbedienungen liest und die Tastendrücke für eventlircd 
 
 *** Arbeitsliste für yavdr-remote
 
-**** TODO systemd-Unit lircd.service schreiben, die mit den bestehenden Konfigurationsdateien umgehen kann
-**** TODO Snippet, der lircd2uinput über den neuen Sockel informiert, wenn lircd.service gestartet wurde
+**** Snippet, der lircd2uinput über den neuen Sockel informiert, wenn lircd.service gestartet bzw. Gestoppt wird:
+#+BEGIN_SRC
+# /etc/systemd/system/lircd.service.d/lircd2uinput.conf
+[Service]
+ExecStartPost=/usr/bin/lircd2uinput-add /var/run/lirc/lircd0
+ExecStopPost=/usr/bin/lircd2uinput-remove /var/run/lirc/lircd0
+#+END_SRC
+
 **** TODO Snippet, der lircd2uinput über den neuen Sockel informiert, wenn irserver@.service gestartet wurde
 **** TODO systemd-Unit lircd@.service schreiben, die weitere Lircd-Instanzen für über udev einbindbare Geräte erlaubt
 **** TODO udev-Regel und irserver@.service für irtrans-USB Geräte anlegen:
