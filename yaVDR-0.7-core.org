@@ -1,4 +1,4 @@
-Aktuell als Ansible-Rolle `yavdr-common`umgesetzt: [[https://github.com/yavdr/yavdr-ansible/tree/master/roles/yavdr-common]]
+Aktuell als Ansible-Rolle ~yavdr-common~ umgesetzt: [[https://github.com/yavdr/yavdr-ansible/tree/master/roles/yavdr-common]]
 
 Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen.
 
