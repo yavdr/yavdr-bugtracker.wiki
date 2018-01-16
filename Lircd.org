@@ -30,9 +30,9 @@ nodaemon        = False
 Es gibt folgende Systemd-Dienste:
  - lircd-setup.service: Lädt die je nach Hardware von lircd benötigten Kernelmodule
  - lircd.service: Startet den Lirc-Daemon
- - lircd.socket: socket-activation für lircd (wird von irexec benötigt)
- - lircd-uinput.service: Starten den lircd-Daemon mit uinput Ausgabe - TODO: Testen, ob Tastenprellen immer noch ein Problem ist
- - irexec.service: startet irexec. Eventlircd sollte eine Socket-Activation bekommen, damit irexec sicher seinen Sockel zum Lesen bekommt
+ - lircd.socket: socket-activation für lircd, wird zugunsten der Socket-Activation von eventlircd deakativiert
+ - lircd-uinput.service: Starten den lircd-Daemon mit uinput Ausgabe - Tastenprellen ist immer noch ein Problem, wird deaktiviert
+ - irexec.service: startet irexec. Eventlircd sollte eine Socket-Activation bekommen, damit irexec sicher seinen Sockel zum Lesen bekommt - ~TODO~ Anpassung der Abhängigkeiten
 
 * lircd.conf
 Eine Sammlung Namespace-kompatibler lircd.conf Dateien gibt es unter [[https://sourceforge.net/p/lirc-remotes/code/ci/master/tree/remotes/]]
