@@ -11,12 +11,12 @@ Andere yavdr-* Pakete dürfen Abhängigkeiten zu diesem Paket besitzen.
 **** linux-firmware-yavdr
 
 **** vdr
-Das vdr-Paket enthält eine udev-Regel, die DVB-Geräte mit dem `systemd`-Tag versieht:
+Das vdr-Paket enthält eine udev-Regel, die DVB-Geräte mit dem `~systemd~-Tag versieht:
 #+BEGIN_SRC udev
 SUBSYSTEM=="dvb", TAG+="systemd"
 #+END_SRC
 
-Mit der Unit `wait-for-dvb@.service`, kann man gezielt auf DVB-Geräte warten, bevor der VDR startet:
+Mit der Unit ~wait-for-dvb@.service~, kann man gezielt auf DVB-Geräte warten, bevor der VDR startet:
 
 #+BEGIN_SRC conf
 [Unit]
@@ -34,7 +34,7 @@ WantedBy=vdr
 WantedBy=multi-user.target
 #+END_SRC
 
-Um z.B. auf den ersten DVB-Adapter zu warten: `systemctl enable wait-for-dvb@0.service`
+Um z.B. auf den ersten DVB-Adapter zu warten: ~systemctl enable wait-for-dvb@0.service~
 
 **** vdrctl
 erleichtert die Konfiguration der Startoptionen für den VDR
