@@ -1,3 +1,5 @@
+Aktuell in der Ansible-Rolle [[https://github.com/yavdr/yavdr-ansible/tree/bionic/roles/yavdr-xorg]] umgesetzt.
+
 Bringt alles mit, um einen X-Server mit openbox als Window Manager zu starten und das VDR-Frontend (Voreinstellung: softhddevice) anzuzeigen.
 
 * Abhängigkeiten
