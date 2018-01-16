@@ -1,3 +1,4 @@
+(noch nicht umgesetzt)
 Netzwerkfunktionalität für yaVDR
 
 *** Abhängigkeiten
