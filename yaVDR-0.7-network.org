@@ -1,4 +1,5 @@
-(noch nicht umgesetzt)
+Aktuell als Ansible-Rolle `yavdr-network` umgesetzt: [[https://github.com/yavdr/yavdr-ansible/tree/master/roles/yavdr-network]]
+
 Netzwerkfunktionalität für yaVDR
 
 *** Abhängigkeiten
