@@ -2,7 +2,7 @@
 *yavdr-addon-pip* allows to start a second vdr which can be used to display a PIP window wich can be placed freely on any available screen.
 
 ** Installation
-~yavdr-addon-pip~ is available as a normal debian package. It can be installed with the following comman:
+~yavdr-addon-pip~ is available as a normal debian package. It can be installed using the following command:
 #+BEGIN_SRC shell
 sudo apt install yavdr-addon-pip
 #+END_SRC
