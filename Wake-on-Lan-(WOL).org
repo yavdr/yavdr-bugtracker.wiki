@@ -1,4 +1,6 @@
-Um WOL für eine Netzwerkkarte zu aktivieren, wird der Service wol@.service
+Ab Ubuntu 18.04 kann WOL über [[https://wiki.ubuntu.com/Netplan][Netplan]] mit der Adapter-Option `wakeonlan: True` aktiviert werden.
+
+Um WOL für eine Netzwerkkarte zu aktivieren, kann ansonsten die folgende wol@.service genutzt werden:
 
 #+BEGIN_SRC
 [Unit]
@@ -13,7 +15,8 @@ ExecStart=/usr/bin/ethtool -s %i wol g
 [Install]
 WantedBy=multi-user.target
 #+END_SRC
-mit dem Namen des Netzwerk-Interfaces aktiviert:
+Sie wird mit dem Namen des Netzwerk-Interfaces als Instanz-Argument aktiviert:
 #+BEGIN_EXAMPLE
 systemctl enable wol@eth0.service
+systemctl start wol@eth0.service
 #+END_EXAMPLE
