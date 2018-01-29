@@ -21,7 +21,7 @@
 
 ### Kanäle
 
-Kanal-Editor mir Channelpedia Anbindung
+Kanal-Editor mit Channelpedia Anbindung
 
 ## Fernbedienung
 
