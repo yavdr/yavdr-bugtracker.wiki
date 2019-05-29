@@ -23,6 +23,12 @@ Um möglichst viele Informationen darüber zu erhalten, was beim Startversuch pa
 sudo eventlircd -vvv -f --socket=/var/run/lirc/lirc
 ```
 
+## Wie kann ich eventlircd vorübergehend deaktivieren?
+eventlircd öffnet die Eingabegeräte exklusiv, d.h. andere Anwendungen haben keinen Zugriff auf die eingebundenen Geräteknoten. Will man das ändern (z.B. um eine Fernbedienung anzulernen), kann man die Units `eventlircd.service` und `eventlircd.socket` bis zum nächsten Neustart stoppen und maskieren lassen:
+```shell
+systemctl mask --runtime --now eventlircd.{socket,service}
+```
+
 ## Warum ignoriert der X-Server Tastendrücke von für die Nutzung mit eventlircd konfigurierten Empfängern (yaVDR >= 0.7)?
 Damit eventlircd und der X-Server nicht in einer festgelegten Reihenfolge gestartet werden müssen (beide würden versuchen die Eingabegeräte an sich zu binden), ist der X-Server so konfiguriert, dass er für eventlircd konfigurierte Empfänger ignoriert. Dazu ist in der xorg-Konfiguration diese Regel gesetzt:
 ```xorg
