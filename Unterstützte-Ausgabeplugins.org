@@ -15,7 +15,7 @@ Aktuell sind die folgenden Pakete für Ausgabeplugins verfügbar:
 | vdr-plugin-xineliboutput                     | Ja    | Ja    | Ja (Software) |    3.4 | Unterstützt VAAPI und VDPAU, läuft auch ohne Hardwarebeschleunigung in VMs         |
 
 HEVC sollte mit Nvidia-GPUs ab der GTX 950/GT 1030 aufwärts und mit Intel IGPs ab der Skylake-Generation (mehr als 8-Bit pro Farbkanal erst ab Kabylake) funktionieren. Die Ausgabe ist bislang auf 8-Bit pro Farbkanal beschränkt.
-*** Bekannte Probleme bei den Ausgabeplugins:
+* Bekannte Probleme bei den Ausgabeplugins:
 - softhddevice-vpp :: Farbfehldarstellung des OSD mit bestimmten Nvidia-Karten (z.B. GT630 mit Kepler Chipsatz)
 - VDPAU mit ffmpeg 3.4/3.3 :: bei SAT-Empfang in Verbindung Crashes auf bestimmten Sendern, in dem Fall eine der Varianten mit ffmpeg 2.8 verwenden.
 - VDPAU und VAAPI mit ffmpeg 3.4 :: keine Hardwarebeschleunigung für HEVC-Material, in dem Fall eine Variante mit ffmpeg 3.3 verwenden.
