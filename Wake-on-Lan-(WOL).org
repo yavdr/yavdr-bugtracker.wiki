@@ -10,7 +10,7 @@ After=network.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/ethtool -s %i wol g
+ExecStart=/sbin/ethtool -s %i wol g
 
 [Install]
 WantedBy=multi-user.target
